@@ -1,0 +1,13 @@
+# Meeting C — Follow-up & Scope Change Request (Continuation of Meeting A)
+# Project ID: PRJ-WEB-01
+# Date: 2026-12-12
+# Participants: Sarah Jenkins (Client - Regional Craft Directory), Alex Rivera (Tech Consultant)
+
+[00:00:10] Alex Rivera: Thanks for reviewing the baseline scope from Meeting A, Sarah. You mentioned a few changes before we kick off?
+[00:00:35] Sarah Jenkins: Yes! First, after talking to our board, we decided to DROP the AI semantic natural-language search feature for now—it feels too risky and expensive for January.
+[00:01:12] Alex Rivera: Okay, removing the custom AI semantic search from scope. What else is changing?
+[00:01:30] Sarah Jenkins: Second, instead of just a sticky search bar on mobile, we want a collapsible slide-out filter drawer on mobile search pages so the screen stays uncluttered.
+[00:02:15] Alex Rivera: That modifies the mobile layout work—probably needs custom CSS/JS beyond built-in Mobile & Tablet Settings. Anything new?
+[00:02:45] Sarah Jenkins: Yes, one brand-new request: can we add a "Verified Studio" badge filter that only shows makers whose studio verification PDF has been approved by our admins, plus an automated weekly saved-search email alert when new makers join?
+[00:03:40] Alex Rivera: Both the Verified Studio approval workflow + filter and the automated saved-search email alert are outside the original Meeting A baseline, so I'll flag them for separate estimation. Any timeline changes?
+[00:04:12] Sarah Jenkins: Yes—our winter craft fair moved up, so we now need launch by January 10, 2027 instead of January 20. Still waiting on the Google Maps API key from ops, hopefully by Friday.

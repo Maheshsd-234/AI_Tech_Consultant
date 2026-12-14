@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+data/
+!task2-inbox-agent/data/
+task2-inbox-agent/data/*
+!task2-inbox-agent/data/emails.json
+*.sqlite3*
+.env

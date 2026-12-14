@@ -1,0 +1,15 @@
+# Meeting B — E-Commerce Checkout, Order Notifications & Payment Gateway
+# Project ID: PRJ-ECOM-02
+# Date: 2026-12-10
+# Participants: Marcus Chen (Client - MedSupply Marketplace), Alex Rivera (Tech Consultant)
+
+[00:00:12] Alex Rivera: Hi Marcus, let's walk through the checkout and payment workflow updates you asked about.
+[00:00:38] Marcus Chen: Sure. Right now members pay with Stripe, which works fine, but our Latin American clinics keep asking to pay via MercadoPago, and our finance team wants PayPal enabled as a backup option.
+[00:01:20] Alex Rivera: Okay—so PayPal backup plus checking whether MercadoPago requires custom gateway work. What about checkout itself?
+[00:01:45] Marcus Chen: During checkout, we need an extra tax-ID / GST field on the billing form, and that tax ID has to appear on the PDF invoice and inside the Transaction History view.
+[00:02:32] Alex Rivera: What about automated notifications after an order or cancellation?
+[00:02:50] Marcus Chen: Right now our cancellation confirmation email uses generic text. We want to customize the member cancellation email template with our refund policy link, AND send a Slack or webhook alert to our ops team whenever a refund is issued in admin.
+[00:03:45] Alex Rivera: Are there external dependencies on your side for MercadoPago or Slack?
+[00:04:05] Marcus Chen: We don't have a MercadoPago merchant sandbox account approved yet—that takes about 2 weeks on our compliance side. Also, our finance lead insists nothing goes live until we verify partial refunds work cleanly in staging.
+[00:04:55] Alex Rivera: What is your target go-live date?
+[00:05:12] Marcus Chen: End of February 2027 if MercadoPago is in phase 1, or earlier if we split PayPal and email templates into phase 1.

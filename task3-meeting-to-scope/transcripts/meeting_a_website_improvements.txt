@@ -1,0 +1,17 @@
+# Meeting A — Website Search, Filters & Mobile Improvements
+# Project ID: PRJ-WEB-01
+# Date: 2026-12-08
+# Participants: Sarah Jenkins (Client - Regional Craft Directory), Alex Rivera (Tech Consultant)
+
+[00:00:15] Alex Rivera: Thanks for joining today, Sarah. Tell me what feels most broken on your directory site right now.
+[00:00:42] Sarah Jenkins: Honestly, our website search isn't great. Visitors type a city or a craft category and still end up scrolling through irrelevant listings. We want customers to find makers faster, and we'd like some filters on the search page.
+[00:01:28] Alex Rivera: Which filters would help most?
+[00:01:45] Sarah Jenkins: Definitely filtering by Category, Sub-Category, and Location with a distance radius—like within 25 miles. Oh, and maybe add AI search as well so someone can type "handmade ceramic mugs near Portland" and get smart results.
+[00:02:35] Alex Rivera: Got it. Do you know roughly how many member listings are live today?
+[00:02:55] Sarah Jenkins: Around 4,200 listings right now. Also, half our traffic is on phones, and our mobile experience is clunky. On mobile, the search bar disappears when users scroll, and the directory cards show two cramped columns instead of a clean single column.
+[00:03:50] Alex Rivera: Any branding or header tweaks needed while we're in Design Settings?
+[00:04:10] Sarah Jenkins: Yes, we have a new SVG website logo ready to upload in the header, and we want a sticky search bar on mobile browsers.
+[00:04:48] Alex Rivera: What timeline and budget are you aiming for?
+[00:05:10] Sarah Jenkins: We'd love to launch these improvements by January 20, 2027, before our winter craft fair campaign. Our target budget is around $2,500 to $3,500, and our team can test staging once you give us a preview link.
+[00:05:55] Alex Rivera: One question—do we have your Google Maps API key configured yet for location radius search?
+[00:06:15] Sarah Jenkins: Not yet, I'll need to ask our operations lead to generate a Google Maps billing key and send it over.
