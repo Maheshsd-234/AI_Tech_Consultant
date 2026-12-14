@@ -1,6 +1,7 @@
 """Typed HTTP client for Task 1 (Knowledge Brain API)."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 
 import httpx
@@ -40,9 +41,12 @@ class KnowledgeBrainHTTPClient:
     async def query(self, question: str, *, top_k: int = 5) -> KBQueryResult:
         own = self._external_client is None
         client = self._external_client or httpx.AsyncClient()
+        api_key = os.getenv("INTERNAL_API_KEY", "").strip()
+        headers = {"X-API-Key": api_key} if api_key else {}
         try:
             r = await client.post(
                 f"{self._base_url}/query",
+                headers=headers,
                 json={
                     "question": question,
                     "top_k": top_k,

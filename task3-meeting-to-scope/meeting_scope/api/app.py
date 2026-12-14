@@ -1,11 +1,14 @@
 """FastAPI application for Task 3 — Meeting to Scope of Work."""
 from __future__ import annotations
 
+import hmac
+import os
 import sqlite3
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ..config import ScopeSettings
@@ -59,6 +62,19 @@ def create_app(container: ScopeContainer | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.middleware("http")
+    async def check_internal_api_key(request: Request, call_next):
+        expected_key = os.getenv("INTERNAL_API_KEY", "").strip()
+        if (
+            expected_key
+            and request.method != "OPTIONS"
+            and request.url.path not in ("/health", "/docs", "/openapi.json", "/redoc")
+        ):
+            provided = request.headers.get("X-API-Key", "")
+            if not hmac.compare_digest(provided, expected_key):
+                return JSONResponse(status_code=401, content={"detail": "Unauthorized: invalid or missing X-API-Key"})
+        return await call_next(request)
 
     @app.get("/health")
     async def health() -> dict[str, Any]:

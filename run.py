@@ -1,15 +1,15 @@
 """One-command launcher for all three connected AI Tech Consultant services:
   - Task 1: Knowledge Brain API (Python / FastAPI)      -> http://127.0.0.1:8001
   - Task 3: Meeting to Scope API (Python / FastAPI)     -> http://127.0.0.1:8002
-  - Task 2: Inbox Agent + Unified Web UI (Next.js / TS) -> http://127.0.0.1:3000
+  - Task 2: Inbox Agent + Unified Web UI (Next.js / TS) -> http://0.0.0.0:$PORT (default 3000)
 
 Usage:
-    python run.py
+    python run.py           # local dev mode
+    python run.py --prod    # production mode (used by Dockerfile / Render / Railway)
 """
 from __future__ import annotations
 
 import os
-import signal
 import subprocess
 import sys
 import time
@@ -46,10 +46,12 @@ def _python_exe(task_dir: Path) -> str:
 
 
 def main() -> None:
+    prod = "--prod" in sys.argv
     env = _load_dotenv()
     kb_port = env.get("KB_API_PORT", "8001")
     scope_port = env.get("SCOPE_API_PORT", "8002")
     ui_port = env.get("PORT", "3000")
+    ui_host = "0.0.0.0" if prod else "127.0.0.1"
 
     t1_dir = ROOT / "task1-knowledge-brain"
     t2_dir = ROOT / "task2-inbox-agent"
@@ -74,15 +76,16 @@ def main() -> None:
         procs.append(("task3-meeting-to-scope", p3))
 
         npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
-        print(f"[3/3] Starting Task 2 (Inbox Agent + Unified UI) on http://127.0.0.1:{ui_port} ...")
+        next_sub = "start" if prod else "dev"
+        print(f"[3/3] Starting Task 2 (Inbox Agent + Unified UI) on http://{ui_host}:{ui_port} ({next_sub}) ...")
         p2 = subprocess.Popen(
-            [npm_cmd, "run", "dev", "--", "-p", ui_port],
+            [npm_cmd, "run", next_sub, "--", "-H", ui_host, "-p", ui_port],
             cwd=str(t2_dir),
             env=env,
         )
         procs.append(("task2-inbox-agent", p2))
 
-        print("\nAll 3 services started. Open http://127.0.0.1:3000 in your browser. Press Ctrl+C to stop.\n")
+        print(f"\nAll 3 services started. Open http://127.0.0.1:{ui_port} in your browser. Press Ctrl+C to stop.\n")
         while True:
             for name, p in procs:
                 code = p.poll()
@@ -92,7 +95,7 @@ def main() -> None:
             time.sleep(1.0)
     except (KeyboardInterrupt, SystemExit):
         print("\nStopping all services...")
-        for name, p in procs:
+        for _, p in procs:
             if p.poll() is None:
                 p.terminate()
         for _, p in procs:

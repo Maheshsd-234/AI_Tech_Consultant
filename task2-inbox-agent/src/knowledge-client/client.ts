@@ -21,11 +21,17 @@ export class KnowledgeBrainClient {
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
+  private readonly apiKey: string;
 
-  constructor(opts: KnowledgeClientOptions) {
+  constructor(opts: KnowledgeClientOptions & { apiKey?: string }) {
     this.baseUrl = opts.baseUrl.replace(/\/$/, "");
     this.timeoutMs = opts.timeoutMs ?? 15_000;
     this.fetchImpl = opts.fetchImpl ?? fetch;
+    this.apiKey = (opts.apiKey ?? process.env.INTERNAL_API_KEY ?? "").trim();
+  }
+
+  private authHeaders(): Record<string, string> {
+    return this.apiKey ? { "X-API-Key": this.apiKey } : {};
   }
 
   async health(): Promise<{ ok: boolean; status: string; detail?: string }> {
@@ -61,6 +67,7 @@ export class KnowledgeBrainClient {
         method: "POST",
         headers: {
           "content-type": "application/json",
+          ...this.authHeaders(),
           ...(opts?.requestId ? { "X-Request-ID": opts.requestId } : {}),
         },
         body: JSON.stringify({
@@ -104,7 +111,7 @@ export class KnowledgeBrainClient {
     try {
       const resp = await this.fetchImpl(`${this.baseUrl}/escalations`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", ...this.authHeaders() },
         body: JSON.stringify({
           question: params.question,
           reason: params.reason,

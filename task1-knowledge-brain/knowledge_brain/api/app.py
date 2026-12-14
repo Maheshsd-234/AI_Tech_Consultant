@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
+import os
 import sqlite3
 import uuid
 from contextlib import asynccontextmanager
@@ -119,6 +121,19 @@ def create_app(container: BrainContainer | None = None) -> FastAPI:
     async def attach_request_id(request: Request, call_next):
         rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
         request.state.request_id = rid
+        expected_key = os.getenv("INTERNAL_API_KEY", "").strip()
+        if (
+            expected_key
+            and request.method != "OPTIONS"
+            and request.url.path not in ("/health", "/docs", "/openapi.json", "/redoc")
+        ):
+            provided = request.headers.get("X-API-Key", "")
+            if not hmac.compare_digest(provided, expected_key):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Unauthorized: invalid or missing X-API-Key", "request_id": rid},
+                    headers={"X-Request-ID": rid},
+                )
         try:
             response = await call_next(request)
         except Exception as exc:

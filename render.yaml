@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: ai-tech-consultant
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: INTERNAL_API_KEY
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: EMBEDDING_PROVIDER
+        value: local_tfidf
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: KB_DB_PATH
+        value: /app/data/knowledge_brain.sqlite3
+      - key: KB_IMAGES_DIR
+        value: /app/data/images
+      - key: INBOX_DB_PATH
+        value: /app/data/inbox_agent.sqlite3
+      - key: SCOPE_DB_PATH
+        value: /app/data/meeting_scope.sqlite3
+    disk:
+      name: consultant-data
+      mountPath: /app/data
+      sizeGB: 1

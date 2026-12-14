@@ -53,6 +53,9 @@ Open **http://127.0.0.1:3000** for the 3-tab UI:
 2. **Inbox Review** (`task2-inbox-agent` Next.js API routes)
 3. **Scope Builder** (`task3-meeting-to-scope` at `:8002/docs`)
 
+## Deploy Publicly (Docker / Render / Railway)
+The repo includes [Dockerfile](Dockerfile) and [render.yaml](render.yaml). Set `APP_PASSWORD` and `INTERNAL_API_KEY` in your host environment variables (plus your LLM API key) so the UI requires login at `/login` and `/api/kb/*` + `/api/scope/*` proxy securely on port `3000`.
+
 ## Reproducible Tests & Evaluations
 ```powershell
 # Task 1 (58 tests + 22-case eval)

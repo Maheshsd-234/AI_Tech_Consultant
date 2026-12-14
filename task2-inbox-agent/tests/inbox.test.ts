@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createSessionToken, verifyPassword, verifySessionToken } from "@/lib/auth";
 import { generateEmailDraft, maskPiiForLog } from "@/drafting/drafter";
 import { classifyEmail, detectPromptInjection } from "@/email/classifier";
 import { AUTONOMY_THRESHOLD, FeedbackStore, isDraftUnchanged } from "@/feedback/store";
@@ -227,5 +228,15 @@ describe("Task 2 — Inbox Agent", () => {
     expect(store.getActivePromptVersion()).toBe("v1.1");
     store.setActivePromptVersion("v1.0");
     expect(store.getActivePromptVersion()).toBe("v1.0");
+  });
+
+  it("signs and verifies deployment session tokens and access passwords", async () => {
+    const secret = "super-secret-deployment-key";
+    const token = await createSessionToken(secret);
+    expect(await verifySessionToken(token, secret)).toBe(true);
+    expect(await verifySessionToken(token, "wrong-secret")).toBe(false);
+    expect(await verifySessionToken("tampered.token.sig", secret)).toBe(false);
+    expect(verifyPassword("my-pass", "my-pass")).toBe(true);
+    expect(verifyPassword("my-pass", "wrong")).toBe(false);
   });
 });
