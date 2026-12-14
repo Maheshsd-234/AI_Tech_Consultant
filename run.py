@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -76,6 +77,9 @@ def main() -> None:
         procs.append(("task3-meeting-to-scope", p3))
 
         npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
+        next_dir = t2_dir / ".next"
+        if not prod and (next_dir / "BUILD_ID").is_file():
+            shutil.rmtree(next_dir, ignore_errors=True)
         next_sub = "start" if prod else "dev"
         print(f"[3/3] Starting Task 2 (Inbox Agent + Unified UI) on http://{ui_host}:{ui_port} ({next_sub}) ...")
         p2 = subprocess.Popen(
